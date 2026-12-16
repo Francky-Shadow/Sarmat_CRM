@@ -1,0 +1,15 @@
+---
+description: Sarmat CRM modular monolith boundaries, API-first, phase honesty
+alwaysApply: true
+---
+
+# Architecture (Sarmat CRM)
+
+- Solution root: `Sarmat.Crm` under workspace `D:\Projects\Mine\Sarmat CRM` (not `D:\Projects\Sarmat.CRM`).
+- Style: **modular monolith** (ADR-001); one `HttpApi.Host` unless ADR supersedes.
+- **API-first**: no business frontend in scope Phase 0–2; do not add SPA unless requested.
+- CRM modules (`Core`, `Sales`, `Intelligence`, `Billing`) are **Planned** until projects exist — do not claim features shipped.
+- Cross-module integration: prefer **integration events**, not cross-Domain repository calls (ADR-006).
+- Stack: ABP **OSS only** — do not add Commercial packages without explicit approval.
+- Align changes with `docs/architecture/` and update ADR when making structural decisions.
+- Do not copy code from `Sarmat.Nexus.Solution`.

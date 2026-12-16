@@ -1,0 +1,15 @@
+---
+description: Testing expectations for Sarmat CRM changes
+globs: "**/test/**/*.cs"
+alwaysApply: false
+---
+
+# Testing
+
+- Follow pyramid in `docs/testing/test-strategy.md` (ADR-014).
+- Every Must business requirement needs automated test when implemented.
+- Multi-tenant isolation test required for new aggregates.
+- Use Testcontainers or shared PG fixture for EF integration tests.
+- Mock `IAICompletionProvider` in unit tests — no live LLM in default CI.
+- Sample tests from template are not sufficient for new modules — add real specs.
+- Update `docs/functional/requirements-traceability.md` when adding tests for exigences.

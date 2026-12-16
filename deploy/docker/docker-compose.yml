@@ -1,0 +1,98 @@
+# Local development stack for Sarmat CRM Intelligence (Phase 1)
+# Usage from solution root:
+#   docker compose -f deploy/docker/docker-compose.yml --env-file .env up -d
+# Optional profiles: mail, storage, observability
+
+name: sarmat-crm
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: sarmat-crm-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-Crm}
+      POSTGRES_USER: ${POSTGRES_USER:-sarmat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sarmat_dev_change_me}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sarmat_crm_pgdata:/var/lib/postgresql/data
+      - ./init/01-extensions.sql:/docker-entrypoint-initdb.d/01-extensions.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sarmat} -d ${POSTGRES_DB:-Crm}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - sarmat-crm
+
+  redis:
+    image: redis:7-alpine
+    container_name: sarmat-crm-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - sarmat_crm_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - sarmat-crm
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: sarmat-crm-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-sarmat}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-sarmat_dev_change_me}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - sarmat_crm_rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+    networks:
+      - sarmat-crm
+
+  mailpit:
+    profiles: ["mail"]
+    image: axllent/mailpit:latest
+    container_name: sarmat-crm-mailpit
+    ports:
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+    networks:
+      - sarmat-crm
+
+  minio:
+    profiles: ["storage"]
+    image: minio/minio:latest
+    container_name: sarmat-crm-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-sarmat}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-sarmat_dev_change_me}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - sarmat_crm_minio:/data
+    networks:
+      - sarmat-crm
+
+volumes:
+  sarmat_crm_pgdata:
+  sarmat_crm_redis:
+  sarmat_crm_rabbitmq:
+  sarmat_crm_minio:
+
+networks:
+  sarmat-crm:
+    name: sarmat-crm-net

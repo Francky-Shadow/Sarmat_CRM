@@ -1,0 +1,15 @@
+---
+description: Multi-tenant data isolation for Sarmat CRM
+globs: "**/*.{cs}"
+alwaysApply: false
+---
+
+# Multi-tenancy
+
+- `MultiTenancyConsts.IsEnabled` is **true** — never disable without ADR.
+- All new business entities must implement `IMultiTenant` with `TenantId` set in factory/domain.
+- Unique business constraints must include `TenantId` (e.g. normalized account name).
+- Never trust client-supplied tenant id — use ABP `ICurrentTenant`.
+- Queries must respect global filters; do not use `IgnoreQueryFilters()` without host-only documented reason.
+- Background jobs and event handlers: establish tenant scope before data access.
+- Add integration tests proving tenant A cannot read tenant B data when adding aggregates.

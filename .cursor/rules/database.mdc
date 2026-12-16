@@ -1,0 +1,15 @@
+---
+description: PostgreSQL and EF Core migration rules
+globs: "**/EntityFrameworkCore/**/*.cs"
+alwaysApply: false
+---
+
+# Database
+
+- Primary store: **PostgreSQL** (ADR-004); migrations in `Sarmat.Crm.EntityFrameworkCore`.
+- Apply schema via **DbMigrator**, not manual drift in prod.
+- Index every FK and `(TenantId, ...)` uniqueness pattern.
+- Planned CRM tables documented in `docs/database/` before implementation.
+- pgvector changes require extension migration script and ADR-008 note.
+- No raw SQL in AppServices unless encapsulated in repository with review.
+- Backup before prod migrations (`docs/deployment/backup-restore.md`).

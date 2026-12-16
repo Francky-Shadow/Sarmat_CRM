@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Sarmat.Crm.ArchitectureTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="Shouldly" Version="4.3.0" />
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Sarmat.Crm.Domain\Sarmat.Crm.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Sarmat.Crm.Application\Sarmat.Crm.Application.csproj" />
+    <ProjectReference Include="..\..\src\Sarmat.Crm.EntityFrameworkCore\Sarmat.Crm.EntityFrameworkCore.csproj" />
+    <ProjectReference Include="..\..\src\Sarmat.Crm.HttpApi\Sarmat.Crm.HttpApi.csproj" />
+  </ItemGroup>
+
+</Project>

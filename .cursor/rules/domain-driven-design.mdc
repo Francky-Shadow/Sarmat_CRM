@@ -1,0 +1,15 @@
+---
+description: DDD rules for Sarmat CRM domain modules
+globs: "**/Domain/**/*.cs"
+alwaysApply: false
+---
+
+# Domain-driven design
+
+- One **aggregate root** per consistency boundary; external references by Id only.
+- Enforce business rules in domain (constructors/factory/methods), not only in DTO validation.
+- Map rules to IDs in `docs/functional/business-rules.md` (BR-*).
+- Domain layer must not reference EF, HttpApi, or AI SDKs.
+- Use domain events for state transitions that interest other modules (lead converted, stage changed).
+- Ubiquitous language: Account/Compte, Contact, Lead, Opportunity — see `docs/business/glossary.md`.
+- Archiving preferred over hard delete for customer entities.

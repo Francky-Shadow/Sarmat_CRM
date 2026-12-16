@@ -1,0 +1,15 @@
+---
+description: Security and authorization rules for Sarmat CRM
+alwaysApply: true
+---
+
+# Security
+
+- Default **deny**: authenticate and authorize business operations.
+- Permissions naming: `Crm.<Resource>.<Action>` — register in `PermissionDefinitionProvider`.
+- Do not commit production secrets, certificates, or real passwords.
+- Swagger in production only if explicitly allowed by deployment policy.
+- Audit sensitive mutations (align with CRM-SEC-003).
+- Validate all inputs server-side; IDs in routes must be checked for tenant ownership.
+- For AI features: enforce quotas before external calls; no cross-tenant context (BR-AI-002).
+- Review STRIDE doc when adding new external integration or PII fields.

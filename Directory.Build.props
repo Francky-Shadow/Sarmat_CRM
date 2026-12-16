@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Company>Sarmat</Company>
+    <Product>Sarmat CRM Intelligence</Product>
+    <Authors>Sarmat</Authors>
+    <!-- Central ABP version pin for this solution. Prefer updating via abp update. -->
+    <AbpVersion>10.4.1</AbpVersion>
+  </PropertyGroup>
+</Project>

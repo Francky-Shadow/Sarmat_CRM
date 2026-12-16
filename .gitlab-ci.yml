@@ -1,0 +1,68 @@
+# GitLab CI skeleton for Sarmat CRM Intelligence (Phase 1)
+# Portable toward Azure DevOps later via equivalent stages.
+
+stages:
+  - restore
+  - build
+  - test
+  - package
+
+variables:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "true"
+  SOLUTION: "Sarmat.Crm.slnx"
+
+.dotnet_job:
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  before_script:
+    - dotnet --info
+
+restore:
+  extends: .dotnet_job
+  stage: restore
+  script:
+    - dotnet restore $SOLUTION
+  artifacts:
+    paths:
+      - "**/obj/"
+    expire_in: 1 hour
+
+build:
+  extends: .dotnet_job
+  stage: build
+  needs: ["restore"]
+  script:
+    - dotnet build $SOLUTION --configuration Release --no-restore
+  artifacts:
+    paths:
+      - "**/bin/Release/"
+    expire_in: 1 day
+
+unit_tests:
+  extends: .dotnet_job
+  stage: test
+  needs: ["build"]
+  script:
+    - dotnet test test/Sarmat.Crm.Domain.Tests/Sarmat.Crm.Domain.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=domain.trx"
+    - dotnet test test/Sarmat.Crm.Application.Tests/Sarmat.Crm.Application.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=application.trx"
+    - dotnet test test/Sarmat.Crm.ArchitectureTests/Sarmat.Crm.ArchitectureTests.csproj --configuration Release --logger "trx;LogFileName=architecture.trx"
+  artifacts:
+    when: always
+    reports:
+      junit: test/**/TestResults/*.trx
+    paths:
+      - test/**/TestResults/
+
+efcore_tests:
+  extends: .dotnet_job
+  stage: test
+  needs: ["build"]
+  script:
+    - dotnet test test/Sarmat.Crm.EntityFrameworkCore.Tests/Sarmat.Crm.EntityFrameworkCore.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=efcore.trx"
+  artifacts:
+    when: always
+    reports:
+      junit: test/**/TestResults/*.trx
+
+# Docker build / container scan / deploy stages are intentionally deferred
+# until container images for HttpApi.Host are finalized.

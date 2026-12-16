@@ -1,0 +1,24 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+    <Folder Name="/src/">
+        <Project Path="src/Sarmat.Crm.Domain/Sarmat.Crm.Domain.csproj" />
+        <Project Path="src/Sarmat.Crm.Application/Sarmat.Crm.Application.csproj" />
+        <Project Path="src/Sarmat.Crm.EntityFrameworkCore/Sarmat.Crm.EntityFrameworkCore.csproj" />
+        <Project Path="src/Sarmat.Crm.Domain.Shared/Sarmat.Crm.Domain.Shared.csproj" />
+        <Project Path="src/Sarmat.Crm.Application.Contracts/Sarmat.Crm.Application.Contracts.csproj" />
+        <Project Path="src/Sarmat.Crm.HttpApi/Sarmat.Crm.HttpApi.csproj" />
+        <Project Path="src/Sarmat.Crm.HttpApi.Client/Sarmat.Crm.HttpApi.Client.csproj" />
+        <Project Path="src/Sarmat.Crm.HttpApi.Host/Sarmat.Crm.HttpApi.Host.csproj" />
+        <Project Path="src/Sarmat.Crm.DbMigrator/Sarmat.Crm.DbMigrator.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/Sarmat.Crm.Application.Tests/Sarmat.Crm.Application.Tests.csproj" />
+        <Project Path="test/Sarmat.Crm.EntityFrameworkCore.Tests/Sarmat.Crm.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/Sarmat.Crm.TestBase/Sarmat.Crm.TestBase.csproj" />
+        <Project Path="test/Sarmat.Crm.Domain.Tests/Sarmat.Crm.Domain.Tests.csproj" />
+        <Project Path="test/Sarmat.Crm.ArchitectureTests/Sarmat.Crm.ArchitectureTests.csproj" />
+        <Project Path="test/Sarmat.Crm.HttpApi.Client.ConsoleTestApp/Sarmat.Crm.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>

@@ -1,0 +1,15 @@
+---
+description: AI module governance — providers, prompts, quotas (Phase 5+)
+globs: "**/*.{cs,md}"
+alwaysApply: false
+---
+
+# AI governance
+
+- AI module is **Planned** — use `IAICompletionProvider` abstraction (ADR-007), never direct SDK in Domain.
+- Prompts must use **versioned templates** from `docs/ai/prompt-governance.md` — no raw production prompt strings without review.
+- Check tenant quota before provider calls (CRM-AI-003).
+- Log template id/version, token counts; do not persist full PII prompts in clear text (CRM-AI-004).
+- RAG retrieval must filter `TenantId` (ADR-008).
+- Evaluation cases required when changing templates (`docs/ai/ai-evaluation.md`).
+- Allow-list AI provider endpoints in deployment config.

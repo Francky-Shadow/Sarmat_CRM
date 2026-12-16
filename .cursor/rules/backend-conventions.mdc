@@ -1,0 +1,16 @@
+---
+description: ASP.NET Core and ABP backend conventions for Sarmat.Crm
+globs: "**/*.{cs,csproj}"
+alwaysApply: false
+---
+
+# Backend conventions
+
+- Follow ABP layer rules in `.cursor/rules/framework/` (dependency direction, modules).
+- AppServices live in `Application`; DTOs/interfaces in `Application.Contracts`; aggregates in `Domain`.
+- Controllers thin — delegate to AppServices; use `[Authorize]` on all business endpoints.
+- Use `Guid` for aggregate root IDs unless strong reason otherwise.
+- PostgreSQL + EF Core migrations only — no `EnsureCreated()` in production paths.
+- Configuration: prefer environment variables / user secrets over hardcoding secrets in `appsettings.json`.
+- OpenIddict remains embedded host auth (ADR-005) unless ADR changes.
+- Namespace prefix: `Sarmat.Crm.*` consistent with template.

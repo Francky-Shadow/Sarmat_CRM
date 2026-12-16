@@ -1,0 +1,15 @@
+---
+description: Documentation maintenance when changing Sarmat CRM
+globs: "**/*.{cs,md}"
+alwaysApply: false
+---
+
+# Documentation
+
+- Business/functional docs: **French**; ADR may be English if clearer.
+- On feature delivery: update `docs/IMPLEMENTATION_LOG.md`, `docs/PROJECT_STATUS.md`, and requirements traceability.
+- Mark **Phase 1** vs **Planifié** accurately — never document CRM APIs as live without code in `HttpApi`/`Application`.
+- New permissions, entities, or endpoints: sync `permission-matrix.md`, `api-catalog.md`, `erd.md` as applicable.
+- Structural decisions: add or update ADR in `docs/adr/`.
+- Workspace path decision (`Sarmat CRM` vs `Sarmat.CRM`) must remain documented in `AGENTS.md`.
+- Reference requirement IDs (CRM-*) in PR descriptions when relevant.
